@@ -1,0 +1,24 @@
+{
+  "extends": "./electron-builder.json5",
+  "appId": "dev.recordly.memoji.auto",
+  "productName": "拟我录屏",
+  "afterPack": "./scripts/prepare-memoji-binaries.cjs",
+  "files": [
+    "!**/*.map",
+    "!electron/native/bin/darwin-x64/**",
+    "!electron/native/bin/win32-*/**",
+    "!electron/native/bin/linux-*/**",
+    "!electron/native/bin/darwin-arm64/whisper-bench*",
+    "!electron/native/bin/darwin-arm64/whisper-quantize*",
+    "!electron/native/bin/darwin-arm64/whisper-server*",
+    "!electron/native/bin/darwin-arm64/whisper-vad*",
+    "!node_modules/uiohook-napi/**",
+    "!node_modules/capturekit/**",
+    "!node_modules/ffmpeg-static/install.js",
+    "!node_modules/ffmpeg-static/example.js",
+    "!node_modules/ffmpeg-static/ffmpeg.README"
+  ],
+  "directories": {
+    "output": "release/memoji-auto"
+  }
+}
