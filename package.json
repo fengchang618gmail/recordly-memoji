@@ -3,13 +3,13 @@
 	"productName": "拟我录屏",
 	"description": "拟我录屏是一款支持 iPhone 拟我表情画中画的开源 macOS 录屏工具，基于 Recordly。",
 	"author": "webadderall",
-	"homepage": "https://github.com/fengchang618gmail/nimoluping",
+	"homepage": "https://github.com/fengchang618gmail/recordly-memoji",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/fengchang618gmail/nimoluping.git"
+		"url": "https://github.com/fengchang618gmail/recordly-memoji.git"
 	},
 	"bugs": {
-		"url": "https://github.com/fengchang618gmail/nimoluping/issues"
+		"url": "https://github.com/fengchang618gmail/recordly-memoji/issues"
 	},
 	"private": true,
 	"version": "1.4.0",

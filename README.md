@@ -15,8 +15,8 @@
 在 Apple 芯片 Mac 上准备 Node.js 24、Xcode Command Line Tools、CMake 和 FFmpeg（确保 `ffprobe` 在 `PATH` 中）。
 
 ```sh
-git clone https://github.com/fengchang618gmail/nimoluping.git
-cd nimoluping
+git clone https://github.com/fengchang618gmail/recordly-memoji.git
+cd recordly-memoji
 npm ci
 npm test
 npm run build:memoji
