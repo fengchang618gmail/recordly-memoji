@@ -6,6 +6,10 @@
 	-webkit-app-region: no-drag;
 }
 
+.electronDrag :is(button, input, select, textarea, a, [role="button"], p, span, strong, small, label) {
+	-webkit-app-region: no-drag;
+}
+
 .bar {
 	display: flex;
 	align-items: center;
@@ -20,6 +24,11 @@
 	overflow: visible;
 	position: relative;
 	transform-origin: center bottom;
+	cursor: grab;
+}
+
+.bar:active {
+	cursor: grabbing;
 }
 
 .barStateViewport {
@@ -31,35 +40,6 @@
 	min-width: fit-content;
 	padding-right: 2px;
 }
-.dragHandle {
-	display: flex;
-	flex: 0 0 auto;
-	align-items: center;
-	justify-content: center;
-	gap: 4px;
-	min-width: 44px;
-	min-height: 44px;
-	padding: 6px;
-	border: 1px solid var(--launch-border-strong);
-	border-radius: 10px;
-	background: var(--launch-hover);
-	color: var(--launch-text);
-	cursor: grab;
-	touch-action: none;
-	user-select: none;
-}
-.dragHandle span {
-	font-size: 11px;
-	white-space: nowrap;
-}
-.dragHandle:active {
-	cursor: grabbing;
-}
-.dragHandle:focus-visible {
-	outline: 2px solid var(--launch-text);
-	outline-offset: 3px;
-}
-
 .barState {
 	display: flex;
 	align-items: center;
@@ -68,6 +48,14 @@
 	white-space: nowrap;
 	min-width: fit-content;
 	pointer-events: auto;
+}
+
+.bar :is(button, input, select, textarea, a, [role="button"]) {
+	cursor: pointer;
+}
+
+.bar :is(span, small, strong) {
+	cursor: text;
 }
 
 .sep {

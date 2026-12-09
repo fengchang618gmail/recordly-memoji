@@ -14,7 +14,6 @@ import {
 } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { RxDragHandleDots2 } from "react-icons/rx";
 import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
 import { useScopedT } from "../../contexts/I18nContext";
@@ -330,7 +329,7 @@ function LaunchWindowContent() {
 		handleHudBarPointerMove,
 		handleHudBarPointerUp,
 		handleHudBarKeyDown,
-		resetHudPosition,
+		handleHudBarDoubleClick,
 	} = useHudBarDrag({
 		hudContentRef,
 		hudBarRef,
@@ -679,32 +678,20 @@ function LaunchWindowContent() {
 								ref={hudBarRef}
 								layout={shouldAnimateHudLayout}
 								transition={hudStateTransition}
-								className={`${styles.bar} launch-theme mb-2 pointer-events-auto`}
+								className={`${styles.bar} ${useNativeHudBarDrag ? styles.electronDrag : ""} launch-theme mb-2 pointer-events-auto`}
+								role="group"
+								aria-label="拟我录屏工具栏，可拖动"
+								tabIndex={0}
+								onPointerDown={useNativeHudBarDrag ? undefined : handleHudBarPointerDown}
+								onPointerMove={useNativeHudBarDrag ? undefined : handleHudBarPointerMove}
+								onPointerUp={useNativeHudBarDrag ? undefined : handleHudBarPointerUp}
+								onPointerCancel={useNativeHudBarDrag ? undefined : handleHudBarPointerUp}
+								onLostPointerCapture={useNativeHudBarDrag ? undefined : handleHudBarPointerUp}
+								onKeyDown={handleHudBarKeyDown}
+								onDoubleClick={handleHudBarDoubleClick}
 								onMouseEnter={handleHudMouseEnter}
 								onMouseLeave={handleHudMouseLeave}
 							>
-								<button
-									type="button"
-									// Linux compositors and non-passthrough Windows fallback windows
-									// need native window dragging; the JS drag path only translates
-									// content inside the HUD window.
-									className={`${styles.dragHandle} ${
-										useNativeHudBarDrag ? styles.electronDrag : ""
-									}`}
-									onPointerDown={handleHudBarPointerDown}
-									onPointerMove={handleHudBarPointerMove}
-									onPointerUp={handleHudBarPointerUp}
-									onPointerCancel={handleHudBarPointerUp}
-									onLostPointerCapture={handleHudBarPointerUp}
-									onKeyDown={handleHudBarKeyDown}
-									onDoubleClick={resetHudPosition}
-									title="按住拖动工具栏；双击复位，也可用方向键移动"
-									aria-label="拖动工具栏，双击复位，可用方向键移动"
-								>
-									<RxDragHandleDots2 size={20} aria-hidden="true" />
-									<span>拖动工具栏</span>
-								</button>
-
 								<div className={styles.barStateViewport}>
 									<AnimatePresence initial={false} mode="wait">
 										<motion.div
@@ -822,8 +809,8 @@ function LaunchWindowContent() {
 									onMouseLeave={handleHudMouseLeave}
 								>
 									<div ref={guideRef}>
-										<MemojiGuide
-											dragHandleProps={{
+												<MemojiGuide
+												dragProps={{
 												onPointerDown: guideDrag.handleHudBarPointerDown,
 												onPointerMove: guideDrag.handleHudBarPointerMove,
 												onPointerUp: guideDrag.handleHudBarPointerUp,
@@ -831,7 +818,7 @@ function LaunchWindowContent() {
 												onLostPointerCapture:
 													guideDrag.handleHudBarPointerUp,
 												onKeyDown: guideDrag.handleHudBarKeyDown,
-												onDoubleClick: guideDrag.resetHudPosition,
+													onDoubleClick: guideDrag.handleHudBarDoubleClick,
 											}}
 											permission={memojiPermission}
 											memojiReady={memojiGuideReady}
@@ -845,10 +832,6 @@ function LaunchWindowContent() {
 											}
 											sourceSelected={hasSelectedSource}
 											sourceName={selectedSource}
-											microphoneEnabled={microphoneEnabled}
-											onToggleMicrophone={() =>
-												setMicrophoneEnabled(!microphoneEnabled)
-											}
 											onConnect={() => {
 												beginInteractiveHudAction();
 												requestOpen("memoji");

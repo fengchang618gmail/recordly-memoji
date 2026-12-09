@@ -119,7 +119,12 @@ let visible = screen.visibleFrame
 let height = min(640, visible.height * 0.72)
 let width = height * 0.46
 let window = NSWindow(
-	contentRect: NSRect(x: visible.maxX - width - 44, y: visible.minY + 120, width: width, height: height),
+	contentRect: NSRect(
+		x: visible.maxX - 1,
+		y: visible.minY - height + 1,
+		width: width,
+		height: height
+	),
 	styleMask: .borderless,
 	backing: .buffered,
 	defer: false
@@ -128,10 +133,14 @@ window.title = "iPhone 有线预览"
 window.backgroundColor = .black
 window.ignoresMouseEvents = true
 window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
+// Keep the capture surface almost entirely off-screen. ScreenCaptureKit can
+// still capture a partially off-screen window at its full content size, while
+// Recordly shows the cropped circular Memoji preview in its HUD.
+window.level = .normal
 window.contentView?.wantsLayer = true
 window.contentView?.layer = frames.layer
 frames.layer.videoGravity = .resizeAspect
-window.orderFrontRegardless()
+window.orderBack(nil)
 
 let parent = getppid()
 let activity = ProcessInfo.processInfo.beginActivity(

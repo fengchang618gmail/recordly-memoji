@@ -1,5 +1,6 @@
 import {
 	type KeyboardEvent,
+	type MouseEvent,
 	type PointerEvent,
 	type RefObject,
 	useCallback,
@@ -14,6 +15,38 @@ import {
 import { clampHudOffsetToViewport, getHudDragOffset } from "../hudViewportBounds";
 
 const DEFAULT_RECORDING_HUD_OFFSET = { x: 0, y: 0 };
+
+function isTextOrControlTarget(event: MouseEvent<HTMLElement> | PointerEvent<HTMLElement>) {
+	const target = event.target instanceof Element ? event.target : null;
+	if (
+		target?.closest(
+			'button, input, textarea, select, option, a, label, [role="button"], [contenteditable="true"]',
+		)
+	) {
+		return true;
+	}
+
+	const doc = event.currentTarget.ownerDocument as Document & {
+		caretRangeFromPoint?: (x: number, y: number) => Range | null;
+	};
+	const caret = doc.caretRangeFromPoint?.(event.clientX, event.clientY);
+	if (!caret || caret.startContainer.nodeType !== Node.TEXT_NODE) return false;
+
+	const text = caret.startContainer as Text;
+	if (!text.length) return false;
+	const offset = Math.min(caret.startOffset, text.length - 1);
+	const character = doc.createRange();
+	character.setStart(text, offset);
+	character.setEnd(text, offset + 1);
+	const rect = character.getBoundingClientRect();
+	return (
+		rect.width > 0 &&
+		event.clientX >= rect.left - 1 &&
+		event.clientX <= rect.right + 1 &&
+		event.clientY >= rect.top - 1 &&
+		event.clientY <= rect.bottom + 1
+	);
+}
 
 export function useHudBarDrag({
 	hudContentRef,
@@ -118,6 +151,7 @@ export function useHudBarDrag({
 			if (event.button !== 0) {
 				return;
 			}
+			if (isTextOrControlTarget(event)) return;
 
 			if (!hudBarRef.current) {
 				return;
@@ -262,6 +296,7 @@ export function useHudBarDrag({
 	}, [keepHudBarInsideViewport]);
 	const handleHudBarKeyDown = useCallback(
 		(event: KeyboardEvent<HTMLElement>) => {
+			if (event.target !== event.currentTarget) return;
 			const directions: Record<string, { x: number; y: number }> = {
 				ArrowLeft: { x: -1, y: 0 },
 				ArrowRight: { x: 1, y: 0 },
@@ -299,6 +334,12 @@ export function useHudBarDrag({
 		},
 		[hudBarRef, resetHudPosition],
 	);
+	const handleHudBarDoubleClick = useCallback(
+		(event: MouseEvent<HTMLElement>) => {
+			if (!isTextOrControlTarget(event)) resetHudPosition();
+		},
+		[resetHudPosition],
+	);
 
 	useEffect(() => {
 		return () => {
@@ -320,6 +361,7 @@ export function useHudBarDrag({
 		handleHudBarPointerMove,
 		handleHudBarPointerUp,
 		handleHudBarKeyDown,
+		handleHudBarDoubleClick,
 		resetHudPosition,
 	};
 }
