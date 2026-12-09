@@ -632,6 +632,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
 	openQuickTimePlayer: () => ipcRenderer.invoke("open-quicktime-player"),
 	setupMemojiPermission: (permission: "screen" | "accessibility") =>
 		ipcRenderer.invoke("setup-memoji-permission", permission),
+	getMemojiAppBundlePath: () => ipcRenderer.invoke("get-memoji-app-bundle-path"),
 	relaunchMemojiAfterPermissions: () => ipcRenderer.invoke("relaunch-memoji-after-permissions"),
 	prepareWiredMemojiPreview: () => ipcRenderer.invoke("prepare-wired-memoji-preview"),
 	getWiredMemojiSignal: (processId: number) =>

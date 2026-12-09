@@ -10,8 +10,6 @@ function renderGuide(permission: MemojiPermissionState) {
 			memojiReady={false}
 			sourceSelected={false}
 			sourceName="测试屏幕"
-			microphoneEnabled={false}
-			onToggleMicrophone={vi.fn()}
 			onConnect={vi.fn()}
 			onChooseSource={vi.fn()}
 			onRecord={vi.fn()}
@@ -35,7 +33,7 @@ describe("Memoji permission instructions", () => {
 		const html = renderGuide(permission);
 		expect(html).toContain("找到「拟我录屏」，打开它旁边的开关");
 		expect(html).toContain("回到本应用，点击「已开启，下一步」继续");
-		expect(buttonLabels(html)[2]).toBe(
+		expect(buttonLabels(html)[1]).toBe(
 			permission === "screen" ? "打开屏幕录制设置" : "打开辅助功能设置",
 		);
 	});
@@ -46,11 +44,11 @@ describe("Memoji permission instructions", () => {
 	] as const)("makes restarting the main action in %s instead of opening settings again", (permission) => {
 		const html = renderGuide(permission);
 		expect(html).toContain(
-			permission === "restart-screen" ? "确认屏幕录制权限，继续" : "确认辅助功能权限，继续",
+			permission === "restart-screen" ? "屏幕录制已开启" : "辅助功能已生效",
 		);
 		expect(html).toContain("已开启，下一步");
 		expect(html).toContain(permission === "restart-screen" ? "重新打开应用" : "无需重启应用");
-		expect(buttonLabels(html)).toEqual(["拖动引导", "收起指引", "已开启，下一步"]);
+		expect(buttonLabels(html)).toEqual(["收起指引", "已开启，下一步"]);
 	});
 
 	it("distinguishes screen recording from the audio-only section", () => {
@@ -59,7 +57,8 @@ describe("Memoji permission instructions", () => {
 
 	it("offers the iPhone step once permissions are ready", () => {
 		const html = renderGuide("ready");
-		expect(html).toContain("2. 连 iPhone");
-		expect(buttonLabels(html)).toEqual(["拖动引导", "收起指引", "检查 iPhone 连接"]);
+		expect(html).toContain("连 iPhone");
+		expect(buttonLabels(html)).toEqual(["收起指引", "检查 iPhone 连接"]);
 	});
+
 });

@@ -11,57 +11,25 @@
 	font-size: 14px;
 	line-height: 1.6;
 	-webkit-app-region: no-drag;
+	cursor: grab;
+}
+.card:active {
+	cursor: grabbing;
+}
+.card:focus-visible {
+	outline: 2px solid var(--launch-text-muted);
+	outline-offset: 3px;
 }
 .header {
 	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: 12px;
-	padding: 20px 22px 16px;
-}
-.identity {
-	display: flex;
-	gap: 12px;
-	align-items: center;
-}
-.heading {
-	min-width: 0;
-}
-.dragHandle {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	min-height: 36px;
-	margin-top: 8px;
-	padding: 4px 10px;
-	border: 1px solid var(--launch-border-strong);
-	border-radius: 8px;
-	background: var(--launch-hover);
-	color: var(--launch-text);
-	font-size: 12px;
-	cursor: grab;
-	touch-action: none;
-	user-select: none;
-}
-.dragHandle:active {
-	cursor: grabbing;
-}
-.dragHandle:focus-visible {
-	outline: 2px solid var(--launch-text);
-	outline-offset: 3px;
+	justify-content: flex-end;
+	padding: 8px 16px 0;
 }
 .header {
 	position: sticky;
 	top: 0;
 	z-index: 1;
 	background: var(--launch-surface);
-}
-.identity strong {
-	font-size: 18px;
-}
-.identity p {
-	margin: 2px 0 0;
-	color: var(--launch-text-muted);
 }
 .quiet {
 	padding: 8px;
@@ -117,16 +85,18 @@
 	color: var(--launch-accent);
 }
 .detail {
-	padding: 16px 22px 20px;
-}
-.detail h2 {
-	margin: 0 0 6px;
-	font-size: 17px;
-	font-weight: 700;
+	padding: 10px 22px 16px;
 }
 .detail p {
 	margin: 6px 0 0;
 	overflow-wrap: anywhere;
+}
+.card :is(p, li, strong, span, label) {
+	cursor: text;
+	user-select: text;
+}
+.card :is(button, input, select, textarea, a, [role="button"]) {
+	cursor: pointer;
 }
 .detail .hint {
 	margin-top: 10px;
@@ -152,6 +122,22 @@
 }
 .permissionHelp p {
 	font-size: 13px;
+}
+.permissionHelp .permissionPath {
+	display: grid;
+	gap: 5px;
+	margin-top: 10px;
+}
+.permissionPath code {
+	display: block;
+	padding: 6px 8px;
+	border-radius: 7px;
+	background: var(--launch-surface);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+	user-select: text;
+	-webkit-user-select: text;
+	word-break: break-all;
 }
 .secondary {
 	width: 100%;
@@ -223,20 +209,15 @@
 .error {
 	font-weight: 600;
 }
-.card footer {
-	padding: 10px 22px;
-	border-top: 1px solid var(--launch-border);
-	color: var(--launch-text-muted);
-	font-size: 11px;
-	text-align: center;
-}
 @media (max-width: 520px) {
 	.steps {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 10px;
 	}
-	.header,
+	.header {
+		padding-inline: 12px;
+	}
 	.detail {
 		padding-inline: 16px;
 	}

@@ -33,8 +33,6 @@ function GuideWithPermissions() {
 			memojiReady={false}
 			sourceSelected={false}
 			sourceName="测试屏幕"
-			microphoneEnabled={false}
-			onToggleMicrophone={vi.fn()}
 			onConnect={vi.fn()}
 			onChooseSource={vi.fn()}
 			onRecord={vi.fn()}
@@ -95,7 +93,7 @@ describe("Memoji permission confirmation with live guide state", () => {
 		expect(content()).toContain("已开启，下一步");
 		api.getAccessibilityPermissionStatus.mockResolvedValue({ success: true, trusted: true });
 		await clickContinue();
-		expect(content()).toContain("2. 连 iPhone");
+		expect(content()).toContain("连 iPhone");
 		expect(getMemojiPermissionRelaunchRequirement()).toBeNull();
 		expect(api.relaunchMemojiAfterPermissions).not.toHaveBeenCalled();
 	});
@@ -142,7 +140,7 @@ describe("Memoji permission confirmation with live guide state", () => {
 		if (permission === "screen") {
 			expect(api.relaunchMemojiAfterPermissions).toHaveBeenCalledTimes(1);
 		} else {
-			expect(content()).toContain("2. 连 iPhone");
+			expect(content()).toContain("连 iPhone");
 			expect(api.relaunchMemojiAfterPermissions).not.toHaveBeenCalled();
 		}
 	});

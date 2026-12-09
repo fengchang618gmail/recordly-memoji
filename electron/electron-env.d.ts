@@ -606,6 +606,7 @@ interface Window {
 			cancelled?: boolean;
 			error?: string;
 		}>;
+		getMemojiAppBundlePath: () => Promise<string | null>;
 		relaunchMemojiAfterPermissions: () => Promise<{ success: boolean; error?: string }>;
 		prepareWiredMemojiPreview: () => Promise<
 			import("./ipc/recording/wiredMemoji").WiredMemojiPreviewStatus

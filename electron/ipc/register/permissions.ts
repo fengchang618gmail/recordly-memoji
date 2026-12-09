@@ -1,4 +1,5 @@
 import { app, BrowserWindow, ipcMain, shell, systemPreferences } from "electron";
+import path from "node:path";
 import { IS_MEMOJI_PROTOTYPE } from "../../appPaths";
 import { getWiredMemojiSignal, prepareWiredMemojiPreview } from "../recording/wiredMemoji";
 import * as state from "../state";
@@ -6,6 +7,12 @@ import { getMacPrivacySettingsUrl } from "../utils";
 
 export function registerPermissionHandlers() {
 	let relaunchPending = false;
+	ipcMain.handle("get-memoji-app-bundle-path", () => {
+		if (process.platform !== "darwin" || !IS_MEMOJI_PROTOTYPE || !app.isPackaged) {
+			return null;
+		}
+		return path.resolve(process.resourcesPath, "..", "..");
+	});
 	ipcMain.handle("setup-memoji-permission", async (_, permission: unknown) => {
 		if (process.platform !== "darwin" || !IS_MEMOJI_PROTOTYPE) {
 			return { success: false, error: "此权限引导仅用于 Mac 版拟我录屏。" };

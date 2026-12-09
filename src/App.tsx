@@ -22,7 +22,7 @@ export default function App() {
 	const [windowType] = useState(
 		() => new URLSearchParams(window.location.search).get("windowType") || "",
 	);
-	const appIconSrc = "/app-icons/recordly-128.png";
+	const appIconSrc = "/app-icons/recordlymac-128.png";
 
 	useEffect(() => {
 		document.documentElement.dataset.windowType = windowType;
