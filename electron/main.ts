@@ -587,6 +587,16 @@ function syncDockIcon() {
 		return;
 	}
 
+	// Read the icon from the installed app bundle so the running Dock icon
+	// always matches the icon Finder uses for this exact app version.
+	const bundledDockIcon = nativeImage.createFromPath(
+		path.join(process.resourcesPath, "icon.icns"),
+	);
+	if (!bundledDockIcon.isEmpty()) {
+		app.dock.setIcon(bundledDockIcon);
+		return;
+	}
+
 	const dockIcon = getAppImage(getPlatformAppIconFilename(512));
 	if (!dockIcon.isEmpty()) {
 		app.dock.setIcon(dockIcon);
